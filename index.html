@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vyoma | Weather by Abhay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-glow {
+            filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.4));
+        }
+
+        .modal-bg {
+            display: none;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Download Modal -->
+    <div id="downloadModal" class="modal-bg fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="glass max-w-md w-full p-8 rounded-[2rem] text-center border-sky-500/30">
+            <!-- Modal Logo -->
+            <img src="logo.png" alt="Vyoma Logo" class="h-16 w-16 mx-auto mb-4 object-contain logo-glow">
+            <h2 class="text-2xl font-bold mb-2 text-white">Get Vyoma App</h2>
+            <p class="text-gray-400 mb-6 text-sm">Download this app from the following stores:</p>
+            
+            <div class="space-y-4">
+                <a href="#" class="flex items-center gap-4 bg-white/10 hover:bg-white/20 p-4 rounded-2xl transition">
+                    <i class="fa-brands fa-amazon text-2xl text-orange-400"></i>
+                    <div class="text-left">
+                        <p class="text-xs text-gray-400 uppercase">Available on</p>
+                        <p class="font-bold text-white">Amazon Firestick</p>
+                    </div>
+                </a>
+                
+                <a href="#" class="flex items-center gap-4 bg-white/10 hover:bg-white/20 p-4 rounded-2xl transition">
+                    <i class="fa-solid fa-mobile-screen-button text-2xl text-emerald-400"></i>
+                    <div class="text-left">
+                        <p class="text-xs text-gray-400 uppercase">Get it on</p>
+                        <p class="font-bold text-white">Indus App Store</p>
+                    </div>
+                </a>
+            </div>
+
+            <button onclick="toggleModal('downloadModal')" class="mt-8 text-gray-500 hover:text-white text-sm underline">Close</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="container mx-auto px-6 py-6 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <img src="logo.png" alt="Vyoma Logo" class="h-10 w-10 object-contain">
+            <span class="text-2xl font-extrabold tracking-tighter">VYOMA</span>
+        </div>
+        <div class="hidden md:flex gap-4 items-center">
+            <span class="text-[10px] uppercase tracking-widest bg-sky-500/10 text-sky-400 px-3 py-1 rounded-full border border-sky-500/20">App Est. 2025</span>
+            <span class="text-[10px] uppercase tracking-widest bg-purple-500/10 text-purple-400 px-3 py-1 rounded-full border border-purple-500/20">Web Est. 2026</span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="container mx-auto px-6 pt-16 pb-12 text-center">
+        <!-- Prominent Logo Placement -->
+        <div class="mb-8 inline-block">
+            <img src="logo.png" alt="Vyoma Weather App" class="h-24 w-24 md:h-32 md:w-32 object-contain logo-glow animate-pulse" style="animation-duration: 4s;">
+        </div>
+        
+        <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+            Weather Tracking. <br><span class="gradient-text">Privacy First.</span>
+        </h1>
+        <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10">
+            Vyoma doesn't take <b>any</b> user info. A pure weather experience developed by 15-year-old developer <strong>Abhay Bhushan Pandey</strong>.
+        </p>
+        
+        <div class="flex flex-wrap justify-center gap-4">
+            <button onclick="toggleModal('downloadModal')" class="bg-sky-500 hover:bg-sky-600 px-8 py-4 rounded-2xl font-bold transition-all transform hover:scale-105 shadow-lg shadow-sky-500/20">
+                Download Now
+            </button>
+            <button onclick="supportEmail()" class="glass border-white/20 hover:bg-white/10 px-8 py-4 rounded-2xl font-bold transition">
+                Talk Personally
+            </button>
+        </div>
+    </section>
+
+    <!-- Dev Info Section -->
+    <section class="container mx-auto px-6 py-20">
+        <div class="grid md:grid-cols-2 gap-10">
+            <!-- Story Card -->
+            <div class="glass p-10 rounded-[2.5rem] relative overflow-hidden">
+                <div class="flex items-center gap-4 mb-6 text-amber-400">
+                    <i class="fa-solid fa-code text-3xl"></i>
+                    <h2 class="text-2xl font-bold">The Project</h2>
+                </div>
+                <p class="text-gray-300 leading-relaxed mb-4 relative z-10">
+                    Vyoma is built from scratch. Since it's a solo project by a 15-year-old, there might be small bugs, but we are committed to fixing them! Radar and more features are coming.
+                </p>
+                <div class="text-sky-400 font-bold relative z-10">Support our journey!</div>
+                <!-- Watermark Logo -->
+                <img src="logo.png" class="absolute -right-10 -bottom-10 h-40 w-40 opacity-5 grayscale" alt="">
+            </div>
+
+            <!-- Financial Support Card -->
+            <div class="glass p-10 rounded-[2.5rem] border-sky-500/20 bg-sky-500/5">
+                <div class="flex items-center gap-4 mb-6 text-sky-400">
+                    <i class="fa-solid fa-heart text-3xl"></i>
+                    <h2 class="text-2xl font-bold">Support Us</h2>
+                </div>
+                <p class="text-gray-300 leading-relaxed mb-6">
+                    Help us keep Vyoma server costs covered. Every bit of support helps Abhay grow the app.*Anyone who will support the app , there name will be publish in our website*.
+                </p>
+                <button onclick="financialSupport()" class="w-full bg-white text-slate-900 py-4 rounded-2xl font-bold hover:bg-sky-100 transition shadow-xl">
+                    Support Financially
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="container mx-auto px-6 py-12 border-t border-white/5 text-center">
+        <img src="logo.png" alt="Logo" class="h-8 w-8 mx-auto mb-4 opacity-50">
+        <p class="text-gray-500 text-xs mb-4">
+            © 2025 Vyoma. App: 2025 | Web: 2026
+        </p>
+        <p class="text-gray-400">
+            For support: <a href="javascript:supportEmail()" class="text-sky-400 font-bold underline">abhaybhushanp@gmail.com</a>
+        </p>
+    </footer>
+
+    <script>
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            modal.style.display = (modal.style.display === "flex") ? "none" : "flex";
+        }
+
+        function supportEmail() {
+            const email = "abhaybhushanp@gmail.com";
+            const subject = "Talk personally";
+            const body = "Hi Abhay, I'm reaching out to you personally regarding Vyoma...";
+            window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        function financialSupport() {
+            alert("Contacting Abhay for helping... Opening email.");
+            const email = "abhaybhushanp@gmail.com";
+            const subject = "Supporting Vyoma Project";
+            const body = "Hi Abhay, I would like to support your project financially. Please let me know the details.";
+            window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('downloadModal');
+            if (event.target == modal) modal.style.display = "none";
+        }
+    </script>
+</body>
+</html>
